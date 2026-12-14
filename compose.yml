@@ -1,0 +1,29 @@
+services:
+  random-wallpaper-server:
+    image: kanzuke/random-wallpaper-server:latest
+    container_name: random-wallpaper-server
+    #ports:
+    #  - "1111:3000"
+    volumes:
+      - ./images:/app/images:ro
+    environment:
+      - PORT=3000
+      - IMAGES_ROOT=/app/images
+      - CACHE_TTL_MS=60000
+    restart: unless-stopped
+    networks:
+      - frontend
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.unsplash.rule=Host(`unsplash.<your domain>`)"
+      - "traefik.http.routers.unsplash.entrypoints=websecure"
+      - "traefik.http.services.unsplash.loadbalancer.server.port=3000"
+      - "traefik.http.routers.unsplash.tls.certresolver=<your resolver>"
+      - "traefik.http.routers.unsplash.tls.domains[0].main=<your domain>"
+      - "traefik.http.routers.unsplash.tls.domains[0].sans=*.<your domain>"
+
+    #healthcheck:
+    #  disable: true
+networks:
+  frontend:
+    external: true
