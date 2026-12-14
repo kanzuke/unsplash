@@ -1,6 +1,6 @@
 services:
   random-wallpaper-server:
-    image: kanzuke/random-wallpaper-server:latest
+    image: kanzuke/random-image-wallpaper:latest
     container_name: random-wallpaper-server
     #ports:
     #  - "1111:3000"
